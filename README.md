@@ -114,7 +114,7 @@ Tested configuration:
 | Gazebo | Harmonic |
 | Nav2 | bundled with ROS 2 Jazzy |
 | Python | 3.12 |
-| LLM backend | Local [Ollama](https://ollama.com) server, `llama3.2:1b` |
+| LLM backend | Local [Ollama](https://ollama.com) server; primary embodied campaign used `qwen2.5:7b` |
 
 ## Getting started
 
@@ -167,18 +167,18 @@ All coordination logic that doesn't require ROS or Gazebo (claim resolution, neg
 
 ## Results
 
-These are pilot-scale results. Check the linked document for exact N, seeds, and confidence intervals before citing any number below.
-
-**Failover comparison** (N=3 paired seeds, 2 robots): deterministic failover recovered in every seed (3/3). LLM-based and hybrid failover recovered in most but not all seeds (2/3 each). The gap is explained by a measured decision-latency cost, not a coordination-logic defect: the deterministic policy decides in about 0.069ms, the LLM in about 5.57s.
+The primary embodied comparison uses ten matched seeds (20--29) for each of five conditions. The centralized manager-failure baseline recovered in 0/10 runs; deterministic failover recovered in 10/10; Qwen 2.5:7b failover recovered in 3/10; hybrid failover recovered in 10/10 at ambiguity threshold `delta=0` and 5/10 at `delta=0.05`. Mean recovery times among recovered runs were 25.16 s, 30.64 s, 28.34 s, and 26.90 s, respectively.
 
 <p align="center">
   <img src="docs/images/resilience_recovery.png" width="48%" alt="Post-failure recovery rate and mean recovery time by mode">
   <img src="docs/images/resilience_decision_latency.png" width="48%" alt="Mean per-decision latency by mode, log scale">
 </p>
 
-See [`analysis/results/resilience_summary.csv`](analysis/results/resilience_summary.csv) for the full numbers.
+See [`analysis/results/final/embodied_resilience_summary.csv`](analysis/results/final/embodied_resilience_summary.csv) for the aggregate results. A separate three-seed legacy subset is retained only for diagnostic log audits and is not pooled with the primary campaign.
 
-**Long-horizon pilot** (N=5 paired seeds, 4 robots, `phase2/`): one of five candidate collective-behavior patterns I evaluated meets a pre-registered emergence bar. The rest are either not established or undersampled at this seed count. I'm reporting this as a pilot, not a conclusive emergence claim.
+**Long-horizon pilot** (N=5 paired seeds, 4 robots, `phase2/`): none of the five evaluated collective-behavior patterns was established under the pre-specified criteria. This remains a non-embodied pilot, not evidence for or against emergence at larger scale.
+
+**Scalability and routing study** (30 seeds per setting, lightweight world): deterministic coordination and hybrid-routing sensitivity were evaluated at 2, 4, 8, and 16 robots. This study measures decision-layer throughput, conflicts, and routing frequency; it is not an embodied ROS 2/Gazebo validation. Aggregate values are in [`analysis/results/final/scalability_hybrid_summary.csv`](analysis/results/final/scalability_hybrid_summary.csv).
 
 <p align="center">
   <img src="docs/images/phase2_role_persistence.png" width="60%" alt="Top-robot role-persistence ratio by condition">
@@ -190,14 +190,14 @@ Every LLM-backed decision (the LLM and hybrid modes) passes through the same sch
 
 ## Limitations
 
-See [`docs/notes.md`](docs/notes.md) for what's implemented, validated, or not yet done. Live validation has used at most 2 robots on the main platform and 4 robots in `phase2/`, the seed counts are pilot-scale (3 and 5 paired seeds respectively), and there's no collision-based safety metric, only Nav2's own `collision_monitor` interventions. I follow one rule throughout this project: never fabricate a result. If something can't be measured yet, it's reported as `not measured`, not filled in with a plausible-looking number.
+See [`docs/notes.md`](docs/notes.md) for what's implemented, validated, or not yet done. Embodied validation is limited to two robots and ten matched seeds per primary condition. The 4--16 robot and 30-seed study uses the separate lightweight world and must not be interpreted as physical or Gazebo validation. No collision-based outcome metric was recorded for the primary campaign; Nav2 `collision_monitor` interventions are not equivalent to measured collision outcomes.
 
 ## Roadmap
 
-- Done: five coordination modes, instrumented and pilot-validated on the main platform
+- Done: five coordination modes and a ten-seed matched embodied comparison on the main platform
 - Done: isolated long-horizon world with role-formation, peer-preference, and resource-convention analysis (`phase2/`, pilot-scale)
-- Planned: larger, adequately-seeded campaigns for both families
-- Planned: manuscript submission, see Citation below
+- Done: 30-seed lightweight scalability and hybrid-routing sensitivity study at 2, 4, 8, and 16 robots
+- Planned: larger embodied fleets and independently powered replication campaigns
 
 ## Documentation
 
@@ -206,7 +206,7 @@ See [`docs/notes.md`](docs/notes.md) for what's implemented, validated, or not y
 
 ## Citation
 
-This software is archived on Zenodo: [10.5281/zenodo.21961193](https://doi.org/10.5281/zenodo.21961193). A manuscript describing this platform and its pilot results is in preparation and not yet published. See [`CITATION.cff`](CITATION.cff) for the current citation entry.
+This software is archived on Zenodo: [10.5281/zenodo.21961193](https://doi.org/10.5281/zenodo.21961193). See [`CITATION.cff`](CITATION.cff) for the software citation. Manuscript files and submission records are intentionally not distributed in this repository.
 
 ## Attribution and license
 

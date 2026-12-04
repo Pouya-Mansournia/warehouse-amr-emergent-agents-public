@@ -1,0 +1,6 @@
+condition,runs,recovered,recovery_rate,recovery_time_mean_s,recovery_time_sd_s,recovery_time_bootstrap_ci_low_s,recovery_time_bootstrap_ci_high_s,post_fault_goals,llm_escalation_rate
+centralized_manager_failure,10,0,0.0,,,,,20,0.0
+deterministic_rule_failover,10,10,1.0,25.16,7.20,20.55,29.18,38,0.0
+qwen_2_5_7b_failover,10,3,0.3,30.64,4.71,27.08,35.98,20,1.0
+hybrid_delta_0,10,10,1.0,28.34,4.84,25.17,30.83,38,0.0
+hybrid_delta_0_05,10,5,0.5,26.90,4.60,22.96,29.75,25,0.956

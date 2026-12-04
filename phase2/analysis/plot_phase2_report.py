@@ -58,8 +58,20 @@ def _grouped_bar(labels, series: dict, title, y_label, out_path):
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, rotation=15, ha="right")
     _style(ax, y_label)
-    ax.set_title(title, fontsize=11, color=INK_PRIMARY, loc="left", pad=12)
-    if n_series > 1:
+    title_pad = 34 if n_series == 2 else 12
+    ax.set_title(title, fontsize=11, color=INK_PRIMARY, loc="left", pad=title_pad)
+    if n_series == 2:
+        ax.legend(
+            loc="lower center",
+            bbox_to_anchor=(0.5, 1.01),
+            ncol=2,
+            frameon=False,
+            fontsize=9,
+            labelcolor=INK_SECONDARY,
+            columnspacing=1.4,
+            handletextpad=0.6,
+        )
+    elif n_series > 1:
         ax.legend(frameon=False, fontsize=9, labelcolor=INK_SECONDARY)
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)

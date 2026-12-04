@@ -1,0 +1,5 @@
+fleet_size,seeds,duration_sim_s,tasks_mean,tasks_sd,blocked_conflicts_mean,blocked_conflicts_sd,escalation_delta_0,escalation_delta_0_01,escalation_delta_0_05,escalation_delta_0_10,escalation_delta_0_20
+2,30,3000,363.0,0.0,33.9,0.3,0.000,0.838,0.933,0.936,0.936
+4,30,3000,713.7,0.5,209.1,9.9,0.000,0.400,0.534,0.551,0.551
+8,30,3000,944.4,373.6,8376.1,6296.6,0.000,0.056,0.091,0.096,0.096
+16,30,3000,614.0,382.6,38254.8,6356.1,0.000,0.039,0.056,0.059,0.059

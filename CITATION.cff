@@ -1,9 +1,7 @@
 cff-version: 1.2.0
 message: >-
-  If you use this software or its pilot results, please cite it as
-  below. A manuscript describing this platform is in preparation and
-  not yet published; this entry will be updated with a venue once
-  available.
+  If you use this software or its derived aggregate results, please cite
+  the archived software release below.
 type: software
 title: warehouse-amr-emergent-agents
 authors:
@@ -14,5 +12,5 @@ repository-code: >-
   https://github.com/Pouya-Mansournia/warehouse-amr-emergent-agents-public
 doi: 10.5281/zenodo.21961193
 license: BSD-3-Clause
-version: 0.1.0
-date-released: 2026-08-13
+version: 0.2.0
+date-released: 2026-12-04
